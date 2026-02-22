@@ -1,0 +1,12 @@
+[2026-02-22 15:30:00] [ERROR] Database connection failed after 3 attempts.
+[2026-02-22 18:00:00] [ERROR] MemoryError: Unable to allocate 2.0 GiB for an array with shape (268435456,)
+[2026-02-22 10:00:00] [ERROR] Database connection timeout.
+[2026-02-22 10:05:00] [ERROR] Database table 'users' not found.
+[2026-02-22 11:00:00] [ERROR] MemoryError: Out of swap space.
+[2026-02-22 12:00:00] [ERROR] Auth: Invalid token provided.
+[2026-02-22 13:00:00] [ERROR] Unexpected system crash.
+[2026-02-22 10:00:10] [ERROR] Database connection timeout.
+[2026-02-22 10:05:20] [ERROR] Database table 'users' not found.
+[2026-02-22 11:00:30] [ERROR] MemoryError: Out of swap space.
+[2026-02-22 12:00:40] [ERROR] Auth: Invalid token provided.
+[2026-02-22 13:00:42] [ERROR] Unexpected system crash.

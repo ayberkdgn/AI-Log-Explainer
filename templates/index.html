@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Log Explainer v1.0</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Markdown parser -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div id="loading-overlay" class="hidden">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <p>Yapay Zeka Analiz Ediyor...</p>
+      <small>Bu işlem yaklaşık 15 saniye sürebilir.</small>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>AI Log Explainer <small>v1.0</small></h1>
+        <a href="/clear" class="clear-btn">🗑️ Verileri Sıfırla</a>
+      </div>
+    </header>
+
+    <div class="upload-container">
+      <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+        <label for="file-upload" class="custom-file-upload">
+          <span>📂 Log Dosyası Sürükle veya Seç</span>
+          <input
+            id="file-upload"
+            name="log_file"
+            type="file"
+            onchange="document.getElementById('uploadForm').submit();"
+          />
+        </label>
+      </form>
+    </div>
+
+    <div class="dashboard">
+      <a href="/" class="stat-link">
+        <div class="stat-card {{ 'active-card' if not selected_cat }}">
+          <h3>Total Incidents</h3>
+          <span class="stat-value">{{ all_errors_count }}</span>
+        </div>
+      </a>
+
+      {% for label, count in stats.items() %}
+      <a href="/?cat={{ label }}" class="stat-link">
+        <div class="stat-card {{ 'active-card' if selected_cat == label }}">
+          <h3>{{ label }}</h3>
+          <span class="stat-value">{{ count }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="error-list">
+      {% for error in errors %}
+      <div class="error-card">
+        <div class="error-header">
+          <div class="badge">ERROR</div>
+          <span class="date">{{ error.date }}</span>
+        </div>
+
+        <p class="message">{{ error.message }}</p>
+
+        <form action="/analyze" method="POST" class="analyze-form">
+          <input type="hidden" name="log_message" value="{{ error.message }}">
+          <button type="submit" class="analyze-btn">Analyze with AI</button>
+        </form>
+
+        {% if analysis and selected_message == error.message %}
+        <div class="ai-response">
+          <div class="ai-header">✦ AI INSIGHTS</div>
+
+          <!-- IMPORTANT: Buraya gelen text markdown olarak parse edilecek -->
+          <div class="explanation-text">{{ analysis }}</div>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
